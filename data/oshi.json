@@ -1,40 +1,36 @@
-[
-  {
-    "names": ["寺西拓人", "timelesz", "タイムレス"],
-    "newsFile": "data/oshi-news.json",
-    "uploads": "UUgXJMvOBqHk5wJFRKZfIgWQ",
-    "links": [
-      { "group": "公式発表", "title": "timelesz公式サイト ニュース", "source": "Over The Top公式", "url": "https://ovtp.jp/news" },
-      { "group": "公式発表", "title": "所属事務所のお知らせ", "source": "STARTO ENTERTAINMENT公式", "url": "https://starto.jp/s/p/news/list?tag=24" },
-      { "group": "テレビ・ラジオ・雑誌", "title": "出演・掲載スケジュール", "source": "STARTO ENTERTAINMENT公式", "url": "https://starto.jp/s/p/media/list?tag=24" },
-      { "group": "ライブ・舞台", "title": "ライブ・舞台情報", "source": "Over The Top公式", "url": "https://ovtp.jp/timelesz/live-stage" },
-      { "group": "ライブ・舞台", "title": "公演情報", "source": "STARTO ENTERTAINMENT公式", "url": "https://starto.jp/s/p/live?tag=24" },
-      { "group": "新曲・作品", "title": "ディスコグラフィー", "source": "Over The Top公式", "url": "https://ovtp.jp/timelesz/discography" },
-      { "group": "公式SNS", "title": "寺西拓人 Instagram", "source": "Instagram", "url": "https://www.instagram.com/takuto_teranishi/" },
-      { "group": "公式SNS", "title": "timelesz Instagram", "source": "Instagram", "url": "https://www.instagram.com/timelesz_official/" },
-      { "group": "公式SNS", "title": "timelesz X", "source": "X", "url": "https://x.com/OVTT_official" },
-      { "group": "公式SNS", "title": "timelesz TikTok", "source": "TikTok", "url": "https://www.tiktok.com/@timelesz_overthetop" },
-      { "group": "公式SNS", "title": "timelesz YouTube", "source": "YouTube", "url": "https://www.youtube.com/@timelesz_official" }
-    ],
-    "videos": [
-      { "id": "Z7D-mmES67o", "title": "本当のことを言うと Solo Dance 寺西拓人 ver.", "channel": "timelesz公式", "kind": "ショート" },
-      { "id": "GoDWm_PnvP0", "title": "本当のことを言うと Solo Dance Behind（寺西拓人・松島聡）", "channel": "timelesz公式", "kind": "ショート" },
-      { "id": "O3Iy_3c5ohs", "title": "Solo Artist Photo Shooting Behind 寺西拓人 ver.", "channel": "timelesz公式", "kind": "ショート" },
-      { "id": "fS4s-ioHLTI", "title": "Takuto Teranishi Focus Backstage @ ECOPA ARENA", "channel": "timelesz公式", "kind": "ショート" },
-      { "id": "i1FhIimHHG4", "title": "お正月チャレンジ企画 2026年の運試し（けん玉チャレンジ）", "channel": "timelesz公式", "kind": "ショート" },
-      { "id": "2431Ik8vBKk", "title": "ポーズ合わせチャレンジ（寺西拓人・原嘉孝）", "channel": "timelesz公式", "kind": "ショート" },
-      { "id": "ODXA5yI7V64", "title": "Rock this Party レコーディング中（寺西拓人・橋本将生）", "channel": "timelesz公式", "kind": "ショート" },
-      { "id": "I2qNsUIpwZY", "title": "Solo Artist Photo Shooting 寺西拓人 ver.", "channel": "timelesz公式", "kind": "ショート" },
-      { "id": "5ynCyet7Gjs", "title": "Steal The Show ダンスチャレンジ（寺西拓人・橋本将生）", "channel": "timelesz公式", "kind": "ショート" },
-      { "id": "1THMm8vHYPM", "title": "本当のことを言うと（YouTube ver.）", "channel": "timelesz公式", "kind": "パフォーマンス" },
-      { "id": "b4Ur8vP3Pns", "title": "本当のことを言うと MV Reaction", "channel": "timelesz公式", "kind": "トーク" },
-      { "id": "LIhBuVf3Lvs", "title": "人生は一度きり！timeleszミッションすごろく！ ダイジェスト", "channel": "timelesz公式", "kind": "トーク" },
-      { "id": "C83g_5InHUc", "title": "木10ドラマ「ラストノート」30秒予告", "channel": "フジテレビ公式", "kind": "予告" },
-      { "id": "YByCWqmuInY", "title": "木10ドラマ「ラストノート」第10話 30秒予告", "channel": "フジテレビ公式", "kind": "予告" },
-      { "id": "Ffmb2vDSXBk", "title": "映画『天文館探偵物語』予告編60秒", "channel": "天文館探偵物語", "kind": "予告" },
-      { "id": "6OB8xRsvxMw", "title": "timelesz project -REAL- Vol 2 予告編", "channel": "Netflix Japan", "kind": "予告" },
-      { "id": "uAKvLzGyKSI", "title": "よりそいアーモンド CM「ひといきつこっか」篇 15秒", "channel": "キッコーマン豆乳", "kind": "CM" },
-      { "id": "lLvJTY2ovx4", "title": "Lashaddict TVCM『続ける人は、美しい。』篇 15秒", "channel": "Lashaddict公式", "kind": "CM" }
-    ]
-  }
-]
+{
+  "uploads": "UUgXJMvOBqHk5wJFRKZfIgWQ",
+  "links": [
+    { "group": "公式発表", "title": "timelesz公式サイト ニュース", "source": "Over The Top公式", "url": "https://ovtp.jp/news" },
+    { "group": "公式発表", "title": "所属事務所のお知らせ", "source": "STARTO ENTERTAINMENT公式", "url": "https://starto.jp/s/p/news/list?tag=24" },
+    { "group": "テレビ・ラジオ・雑誌", "title": "出演・掲載スケジュール", "source": "STARTO ENTERTAINMENT公式", "url": "https://starto.jp/s/p/media/list?tag=24" },
+    { "group": "ライブ・舞台", "title": "ライブ・舞台情報", "source": "Over The Top公式", "url": "https://ovtp.jp/timelesz/live-stage" },
+    { "group": "ライブ・舞台", "title": "公演情報", "source": "STARTO ENTERTAINMENT公式", "url": "https://starto.jp/s/p/live?tag=24" },
+    { "group": "新曲・作品", "title": "ディスコグラフィー", "source": "Over The Top公式", "url": "https://ovtp.jp/timelesz/discography" },
+    { "group": "公式SNS", "title": "寺西拓人 Instagram", "source": "Instagram", "url": "https://www.instagram.com/takuto_teranishi/" },
+    { "group": "公式SNS", "title": "timelesz Instagram", "source": "Instagram", "url": "https://www.instagram.com/timelesz_official/" },
+    { "group": "公式SNS", "title": "timelesz X", "source": "X", "url": "https://x.com/OVTT_official" },
+    { "group": "公式SNS", "title": "timelesz TikTok", "source": "TikTok", "url": "https://www.tiktok.com/@timelesz_overthetop" },
+    { "group": "公式SNS", "title": "timelesz YouTube", "source": "YouTube", "url": "https://www.youtube.com/@timelesz_official" }
+  ],
+  "videos": [
+    { "id": "Z7D-mmES67o", "title": "本当のことを言うと Solo Dance 寺西拓人 ver.", "channel": "timelesz公式", "kind": "ショート" },
+    { "id": "GoDWm_PnvP0", "title": "本当のことを言うと Solo Dance Behind（寺西拓人・松島聡）", "channel": "timelesz公式", "kind": "ショート" },
+    { "id": "O3Iy_3c5ohs", "title": "Solo Artist Photo Shooting Behind 寺西拓人 ver.", "channel": "timelesz公式", "kind": "ショート" },
+    { "id": "fS4s-ioHLTI", "title": "Takuto Teranishi Focus Backstage @ ECOPA ARENA", "channel": "timelesz公式", "kind": "ショート" },
+    { "id": "i1FhIimHHG4", "title": "お正月チャレンジ企画 2026年の運試し（けん玉チャレンジ）", "channel": "timelesz公式", "kind": "ショート" },
+    { "id": "2431Ik8vBKk", "title": "ポーズ合わせチャレンジ（寺西拓人・原嘉孝）", "channel": "timelesz公式", "kind": "ショート" },
+    { "id": "ODXA5yI7V64", "title": "Rock this Party レコーディング中（寺西拓人・橋本将生）", "channel": "timelesz公式", "kind": "ショート" },
+    { "id": "I2qNsUIpwZY", "title": "Solo Artist Photo Shooting 寺西拓人 ver.", "channel": "timelesz公式", "kind": "ショート" },
+    { "id": "5ynCyet7Gjs", "title": "Steal The Show ダンスチャレンジ（寺西拓人・橋本将生）", "channel": "timelesz公式", "kind": "ショート" },
+    { "id": "1THMm8vHYPM", "title": "本当のことを言うと（YouTube ver.）", "channel": "timelesz公式", "kind": "パフォーマンス" },
+    { "id": "b4Ur8vP3Pns", "title": "本当のことを言うと MV Reaction", "channel": "timelesz公式", "kind": "トーク" },
+    { "id": "LIhBuVf3Lvs", "title": "人生は一度きり！timeleszミッションすごろく！ ダイジェスト", "channel": "timelesz公式", "kind": "トーク" },
+    { "id": "C83g_5InHUc", "title": "木10ドラマ「ラストノート」30秒予告", "channel": "フジテレビ公式", "kind": "予告" },
+    { "id": "YByCWqmuInY", "title": "木10ドラマ「ラストノート」第10話 30秒予告", "channel": "フジテレビ公式", "kind": "予告" },
+    { "id": "Ffmb2vDSXBk", "title": "映画『天文館探偵物語』予告編60秒", "channel": "天文館探偵物語", "kind": "予告" },
+    { "id": "6OB8xRsvxMw", "title": "timelesz project -REAL- Vol 2 予告編", "channel": "Netflix Japan", "kind": "予告" },
+    { "id": "uAKvLzGyKSI", "title": "よりそいアーモンド CM「ひといきつこっか」篇 15秒", "channel": "キッコーマン豆乳", "kind": "CM" },
+    { "id": "lLvJTY2ovx4", "title": "Lashaddict TVCM『続ける人は、美しい。』篇 15秒", "channel": "Lashaddict公式", "kind": "CM" }
+  ]
+}

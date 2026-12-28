@@ -351,7 +351,7 @@ function statsPage() {
 
 /* ---------- 起動 ---------- */
 const SCREENS = { home, practice, exam, result: examResult, review: examReview, stats: statsPage,
-  settings: () => oshi('settings'), oshi: () => oshi('page'), party: () => oshi('partyPage') };
+  oshi: () => oshi('page'), party: () => oshi('partyPage') };
 function render() {
   const name = location.hash.slice(1);
   if (name !== 'exam') { if (tick) save(); stopClock(); }

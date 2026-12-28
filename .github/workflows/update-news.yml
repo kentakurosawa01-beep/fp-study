@@ -13,8 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write # ニュースデータの保存
-      pages: write # 公開ページの再作成
+      contents: write # ニュースデータの保存（pushすると公開ページも更新される）
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,5 +32,3 @@ jobs:
           git commit -m 'ニュースを更新' -- data/oshi-news.json
           gh auth setup-git
           git push origin HEAD:main
-          # 自動処理のpushではPagesが再公開されないため、明示的に依頼する
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

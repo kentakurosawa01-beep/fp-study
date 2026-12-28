@@ -136,23 +136,14 @@ button.row:disabled { color: var(--sub); cursor: default; }
 .note summary { min-height: 2.75rem; padding: .5rem 0; cursor: pointer; color: var(--main); }
 .warn { border: 1px solid var(--ng); border-radius: 10px; padding: 1rem; color: var(--ng); }
 
-/* 設定・推し活モード */
+/* 推し活モード */
 body.oshi { --main: #5d4a72; --pick: #f3eff7; --soft: #f8f6fa; --line: #ddd6e3; }
-label { display: block; }
-.switch { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; font-weight: 600; cursor: pointer; }
-.switch input { flex: none; width: 1.625rem; height: 1.625rem; margin: 0; accent-color: var(--main); }
-.field { margin: 1.5rem 0; }
-.field span { font-weight: 600; }
-.field small { display: block; color: var(--sub); font-size: .9375rem; }
-input[type="text"], input[type="number"], textarea { font: inherit; color: inherit; width: 100%; min-height: 3rem; padding: .5rem .75rem; border: 1px solid #aebcc4; border-radius: 8px; background: #fff; }
-input[type="number"] { width: 6rem; }
-.rule { padding: .5rem 0; }
-#status { min-height: 1.8em; margin: 0; color: var(--ok); }
-.pick { text-align: center; cursor: pointer; }
-.pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.pick:focus-within { outline: 3px solid #7fb2cc; outline-offset: 2px; }
-.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 1rem; }
-.thumbs img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--soft); border-radius: 8px; }
+label.row { cursor: pointer; }
+label.row input { flex: none; appearance: none; -webkit-appearance: none; width: 3.25rem; height: 2rem; margin: 0; border-radius: 1rem; background: var(--sub); cursor: pointer; }
+label.row input::before { content: ""; display: block; width: 1.5rem; height: 1.5rem; margin: .25rem; border-radius: 50%; background: #fff; }
+label.row input:checked { background: var(--main); }
+label.row input:checked::before { margin-left: 1.5rem; }
+.title { margin: 0; }
 /* 写真は切り抜かず、縦長でも画面に収める */
 .photo { display: block; max-width: 100%; max-height: 62vh; margin: 1.25rem auto; border-radius: 12px; }
 .cheer { margin: 1.25rem 0; }

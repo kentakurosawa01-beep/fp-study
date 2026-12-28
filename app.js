@@ -18,7 +18,6 @@ let byId = {};
 let session = null;   // 演習中の { title, ids, pos, picks }
 let result = null;    // 採点直後または過去の模試
 let view = null;     // 解説を見ている模試の問題番号
-let examJustDone = false; // 採点直後だけお祝いを出す（過去の結果を見返すときは出さない）
 let tick = null;      // 模試のタイマー
 
 /* ---------- 履歴（localStorage） ---------- */
@@ -43,7 +42,6 @@ function record(q, pick) {
   a.n += 1;
   if (a.last) a.c += 1;
   store.answers[q.id] = a;
-  oshi('answered');
 }
 function stats(cat) {
   const list = cat ? questions.filter(q => q.cat === cat) : questions;
@@ -56,13 +54,6 @@ function stats(cat) {
   return s;
 }
 const wrongIds = () => questions.filter(q => store.answers[q.id] && !store.answers[q.id].last).map(q => q.id);
-
-/* ---------- 推し活モード（oshi.js）との接点 ---------- */
-// 推し活側で何が起きても学習機能を止めない
-function oshi(name, ...args) {
-  try { return typeof Oshi === 'undefined' ? null : Oshi[name](...args); }
-  catch (e) { console.warn('oshi', name, e); return null; }
-}
 
 /* ---------- 表示の共通部品 ---------- */
 function h(tag, props, ...kids) {
@@ -144,15 +135,13 @@ function home() {
   show(
     h('h1', {}, 'FP Study'),
     h('p', { class: 'sub' }, 'FP2級 学科対策'),
-    oshi('homeTop'),
     totals(s),
     h('h2', {}, '演習'),
     h('ul', { class: 'rows' },
       row('ランダム演習', `全分野から${RANDOM_COUNT}問`, '', () => start('ランダム演習', shuffle(questions.map(q => q.id)).slice(0, RANDOM_COUNT))),
       row('間違えた問題の復習', '正解すると一覧から外れます', `${wrong.length}問`, () => start('間違えた問題の復習', shuffle(wrong)), !wrong.length),
       row('学科模擬試験', store.exam ? '途中から再開します' : '60問・120分。最後にまとめて採点', store.exam ? '再開' : '', () => go('exam')),
-      row('成績', '分野別の正答率と模試の結果', '', () => go('stats')),
-      oshi('homeRows') || []),
+      row('成績', '分野別の正答率と模試の結果', '', () => go('stats'))),
     h('h2', {}, '分野別演習'),
     h('ul', { class: 'rows' }, CATS.map(([c, name]) => {
       const t = stats(c);
@@ -164,7 +153,6 @@ function home() {
         h('p', {}, '問題はすべてオリジナルです。2027年6月以降に受検する場合は法令基準日が2027年4月1日に変わるため、問題の見直しが必要です。'),
         h('p', {}, '改正の適用時期が2026年4月以降にまたがる次の内容は出題していません。受検前に最新の教材で確認してください：所得税の基礎控除と給与所得控除の額、扶養親族等の所得要件、青色申告特別控除の額、法人の交際費の限度額、住宅取得等資金の贈与の非課税限度額、iDeCoの拠出限度額、高額療養費の自己負担限度額。'),
         h('p', {}, '学習履歴は、このブラウザの中だけに保存されます。iPhoneやiPadでは、しばらく使わないと消えることがあるため、共有メニューの「ホーム画面に追加」から開くことをおすすめします。'))),
-    oshi('homeBottom'),
   );
 }
 const totals = s => h('dl', { class: 'totals num' },
@@ -190,7 +178,6 @@ function practice() {
     return show(
       h('h1', {}, '演習が終わりました'), h('p', { class: 'sub' }, title),
       h('p', { class: 'score num', id: 'score' }, `${c} / ${ids.length}問 正解`),
-      oshi('doneTop', c === ids.length),
       c < ids.length && h('p', {}, '間違えた問題は、ホームの「間違えた問題の復習」に入っています。'),
       h('div', { class: 'next' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('home') }, 'ホームへ戻る')));
   }
@@ -205,7 +192,7 @@ function practice() {
       practice();
       document.getElementById('verdict').scrollIntoView();
     }),
-    graded && [explain(q, pick), oshi('hint') || [], h('div', { class: 'next' }, h('button', {
+    graded && [explain(q, pick), h('div', { class: 'next' }, h('button', {
       class: 'btn primary', type: 'button', id: 'next', onclick: () => { session.pos += 1; practice(); },
     }, pos + 1 < ids.length ? '次の問題へ' : '結果を見る'))].flat(),
   );
@@ -292,8 +279,6 @@ function finish() {
   const { ids, picks } = store.exam;
   ids.forEach((id, i) => { if (picks[i] != null) record(byId[id], picks[i]); }); // 未解答は学習済みに数えない
   result = { at: Date.now(), ids, picks, ...gradeExam(ids, picks) };
-  if (result.pass) oshi('passed');
-  examJustDone = true;
   store.exams.push(result);
   store.exam = null;
   save();
@@ -301,13 +286,11 @@ function finish() {
 }
 function examResult() {
   if (!result) return go('stats');
-  const r = result, cheer = examJustDone && oshi('examTop', r);
-  examJustDone = false;
+  const r = result;
   show(
     homeLink(), h('h1', {}, '模擬試験の結果'),
     h('p', { class: 'score num', id: 'score' }, `${r.correct} / ${r.total}問 正解`),
     h('p', { class: r.pass ? 't-ok' : 't-ng', id: 'pass' }, r.pass ? '合格ラインに達しています' : `合格ライン（${Math.ceil(r.total * EXAM.passRate)}問）まであと${Math.ceil(r.total * EXAM.passRate) - r.correct}問`),
-    cheer,
     h('h2', {}, '分野別'),
     h('ul', { class: 'rows' }, CATS.map(([c, name]) => h('li', { class: 'row' }, h('span', { class: 'name' }, name), h('span', { class: 'val num' }, `${r.score[c]} / ${EXAM.perCat}`)))),
     h('h2', {}, '問題ごとの解説'),
@@ -350,8 +333,7 @@ function statsPage() {
 }
 
 /* ---------- 起動 ---------- */
-const SCREENS = { home, practice, exam, result: examResult, review: examReview, stats: statsPage,
-  oshi: () => oshi('page'), party: () => oshi('partyPage') };
+const SCREENS = { home, practice, exam, result: examResult, review: examReview, stats: statsPage };
 function render() {
   const name = location.hash.slice(1);
   if (name !== 'exam') { if (tick) save(); stopClock(); }

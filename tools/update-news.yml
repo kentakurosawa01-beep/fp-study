@@ -1,0 +1,26 @@
+# 推し活ニュースの自動更新（1日2回）。
+# 有効にするには .github/workflows/update-news.yml として置く。
+name: update-news
+on:
+  schedule:
+    - cron: '17 22,10 * * *' # 日本時間 7:17 と 19:17
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/update_news.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am 'ニュースを更新'
+          git push
+          # 自動処理のpushではPagesが再公開されないため、明示的に依頼する
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

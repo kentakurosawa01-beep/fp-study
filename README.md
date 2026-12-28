@@ -38,8 +38,8 @@ URLを知っていれば誰でも開けます。検索結果に出ないよう `
 - ご褒美は、正誤に関係なく答えた数で開きます。数の変更と無効化は設定でできます。
 - 応援メッセージは `oshi.js` の定型文から選びます。AIのAPIは使いません。
 - 対応アーティストの公式リンクと動画は `data/oshi.json` で管理します。載せるのは、権利者の公式チャンネルが公開し、埋め込みを許可している動画だけです。
-- ニュースは、公式サイトのRSSから見出し・日付・リンクだけを `data/oshi-news.json` に保存します。更新は `python3 tools/update_news.py` を実行してpushします。
-- ニュースを自動更新するには、`tools/update-news.yml` を `.github/workflows/update-news.yml` として追加します（GitHub Actions、無料）。
+- ニュースは、公式サイトのRSSから見出し・日付・リンクだけを `data/oshi-news.json` に保存します。GitHub Actions（`.github/workflows/update-news.yml`）が毎日7:17と19:17（日本時間）に更新します。取得に失敗したときは前回の内容が残ります。
+- 手動で更新するには、GitHubの Actions → update-news → Run workflow を押します。止めるには、同じ画面の Disable workflow を選びます。
 - 公式サイトの画像や記事本文は、利用が許可されていないため使いません。
 
 ## 問題の追加・修正
@@ -76,5 +76,6 @@ URLを知っていれば誰でも開けます。検索結果に出ないよう `
 
 - `tests/check_data.py`：問題データの形式と、計算問題の再計算（Python標準機能だけで動く）
 - `tests/test_app.py`：実際のブラウザでの操作テスト（準備の方法はファイルの先頭に記載）
+- `tests/test_news.py`：ニュース更新処理の検査（異常なデータや取得失敗を含む）
 - `tests/test_oshi.py`：推し活モードの操作テスト
 - `docs/verification.md`：各問と根拠資料の対応、検証の方法と限界
